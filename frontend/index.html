@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earthquake & Tsunami Risk Predictor</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <header>
+            <h1>🌍 Earthquake & Tsunami Risk Predictor</h1>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left Panel: Input Parameters -->
+            <section class="panel input-panel">
+                <div class="panel-header">
+                    <h2>📍 Input Parameters</h2>
+                </div>
+                <div class="panel-body">
+                    <form id="analysis-form">
+                        <div class="input-group">
+                            <label for="lat">Latitude</label>
+                            <div class="number-control">
+                                <button type="button" class="step-btn" data-target="lat" data-step="-1">-</button>
+                                <input type="number" id="lat" step="0.0001" value="35.0000" required>
+                                <button type="button" class="step-btn" data-target="lat" data-step="1">+</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lon">Longitude</label>
+                            <div class="number-control">
+                                <button type="button" class="step-btn" data-target="lon" data-step="-1">-</button>
+                                <input type="number" id="lon" step="0.0001" value="135.0000" required>
+                                <button type="button" class="step-btn" data-target="lon" data-step="1">+</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="depth">Depth (km)</label>
+                            <div class="number-control">
+                                <button type="button" class="step-btn" data-target="depth" data-step="-1">-</button>
+                                <input type="number" id="depth" step="0.1" value="10.00" required>
+                                <button type="button" class="step-btn" data-target="depth" data-step="1">+</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-run">🚀 Run Analysis</button>
+                    </form>
+
+                    <div id="results-area" class="results-container hidden">
+                        <hr class="divider">
+                        <div class="result-item">
+                            <span class="label">Nearest Location:</span>
+                            <span id="res-loc" class="value" style="font-size: 0.85rem; max-width: 60%; text-align: right;">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Predicted Magnitude:</span>
+                            <span id="res-mag" class="value">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Earthquake Risk:</span>
+                            <span id="res-eq-risk" class="value">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Tsunami Risk:</span>
+                            <span id="res-ts-risk" class="value">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: map -->
+            <section class="panel map-panel">
+                <div class="panel-header">
+                    <h2>🗺️ Live Location Visualization</h2>
+                </div>
+                <div class="panel-body map-container">
+                    <div id="map"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- NEW: Charts Section -->
+        <div class="dashboard-grid mt-2" style="grid-template-columns: 1fr;">
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>📈 Seismic Activity Trends</h2>
+                </div>
+                <div class="panel-body">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
